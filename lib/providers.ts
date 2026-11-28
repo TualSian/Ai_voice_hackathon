@@ -21,19 +21,23 @@ export function providerAvailability() {
 }
 
 async function providerPost(url: string, headers: Record<string, string>, body: unknown, provider: string) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 18000);
   try {
     const response = await fetch(url, {
       method: "POST",
       headers: { ...headers, "Content-Type": "application/json" },
       body: JSON.stringify(body),
       redirect: "error",
-      signal: AbortSignal.timeout(18000),
+      signal: controller.signal,
     });
     if (response.ok) return response;
     console.warn("[CareBridge] Provider request failed", provider, response.status);
     await response.body?.cancel();
-  } catch {
-    console.warn("[CareBridge] Provider connection failed", provider);
+  } catch (error) {
+    console.warn("[CareBridge] Provider connection failed", provider, error instanceof Error ? error.name : "unknown");
+  } finally {
+    clearTimeout(timeout);
   }
   throw new ProviderFailure(502, "The voice or interpretation service could not respond. Please try again or continue with text.");
 }
