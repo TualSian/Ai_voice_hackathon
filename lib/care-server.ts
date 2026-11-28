@@ -86,7 +86,7 @@ export async function readRequest(actorValue: Actor, requestId: string): Promise
 export async function listRequests(actorValue: Actor) {
   const value = actorValue.role === "senior" ? actorValue.profileId : actorValue.workspaceId;
   const base = actorValue.role === "senior" ? "r.workspace_id = ? AND r.senior_id = ?" : "r.workspace_id = ? AND r.status IN ('open','proposed','scheduled')";
-  const rows = await db().prepare(`SELECT r.id FROM care_requests r WHERE ${base} ORDER BY r.updated_at DESC LIMIT 50`).bind(actorValue.workspaceId, ...(actorValue.role === "senior" ? [value] : [])).all<{ id: string }>();
+  const rows = await db().prepare(`SELECT r.id FROM care_requests r WHERE ${base} ORDER BY r.updated_at DESC LIMIT 20`).bind(actorValue.workspaceId, ...(actorValue.role === "senior" ? [value] : [])).all<{ id: string }>();
   const requests = await Promise.all(rows.results.map(({ id: requestId }) => readRequest(actorValue, requestId)));
   return requests.filter((request) => !isResponse(request));
 }

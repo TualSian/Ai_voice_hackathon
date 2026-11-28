@@ -12,6 +12,5 @@ declare namespace Cloudflare {
     ELEVENLABS_TTS_MODEL?: string;
     ELEVENLABS_VOICE_EN?: string;
     ELEVENLABS_VOICE_ZH?: string;
-    CAREBRIDGE_READINESS_SECRET?: string;
   }
 }

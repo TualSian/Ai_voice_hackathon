@@ -4,7 +4,7 @@ Different Languages, Shared Humanity.
 
 CareBridge AI is a fictional community-care demo for Singapore. One signed-in visitor can play Auntie Lim and Priya in an isolated demo workspace. Auntie Lim reviews and shares a grocery request, Priya reviews and proposes a time, and Auntie Lim accepts the offer. The same request becomes scheduled. The app uses a single Sites D1 database.
 
-## Private demo
+## Published demo
 
 Open [CareBridge AI](https://carebridge-ai.singsys-9033.chatgpt.site) and continue with ChatGPT. Choose the senior view, select Mandarin or English, and ask for grocery help with a specific day. Review the translated details and explicitly confirm sharing. In the volunteer view, open the request and review a proposal for 3:00 pm Singapore time. Return to the senior view to review the exact offer and accept.
 
@@ -28,6 +28,8 @@ Text forms and written offers support the care journey when a provider is unavai
 This repository uses the ChatGPT Sites Vinext scaffold, React, TypeScript and Drizzle. The rest of this guide covers local identity, migrations and deployment. Production identity comes from ChatGPT Sites.
 
 After applying the local migrations, start the development server and run `node scripts/care-journey-smoke.mjs http://127.0.0.1:5173`. This runs a fictional request through both roles, including conflicting proposals, a declined offer, exact acceptance and retries. It uses the local database and the scaffold's development sign-in.
+
+The [verification record](docs/verification.md) shows which parts ran in the browser and which used the hosted provider services.
 
 ## Prerequisites
 
