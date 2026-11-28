@@ -1,5 +1,6 @@
+import { env } from "cloudflare:workers";
 import { z } from "zod";
-import { careError, careOk, sgDate } from "@/lib/care";
+import { careError, careOk, hash, sgDate } from "@/lib/care";
 import { exchangeLive, interpretCare, inworldBrief, offerSpeech, ProviderFailure } from "@/lib/providers";
 
 const probe = z.discriminatedUnion("check", [
@@ -10,8 +11,9 @@ const probe = z.discriminatedUnion("check", [
 ]);
 
 export async function POST(request: Request) {
-  // Temporary diagnostic for the owner-private deployment's Sites service access.
-  if (request.headers.has("oai-authenticated-user-id")) return new Response(null, { status: 404 });
+  const secret = env.CAREBRIDGE_READINESS_SECRET;
+  const supplied = request.headers.get("X-CareBridge-Probe");
+  if (!secret || !supplied || await hash(secret) !== await hash(supplied)) return new Response(null, { status: 404 });
   const parsed = probe.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return careError("INVALID_INPUT", "Choose a valid fictional readiness check.");
   const data = parsed.data;
